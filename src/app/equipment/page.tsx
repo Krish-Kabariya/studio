@@ -1,3 +1,5 @@
+'use client';
+
 import { equipment, teams } from '@/lib/data';
 import { EquipmentTable } from '@/components/equipment-table';
 import { PageHeader } from '@/components/page-header';
