@@ -28,7 +28,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "img_generator_1",
       "description": "Power Generator",
-      "imageUrl": "https://images.unsplash.com/photo-1679274649031-25abf5383d57?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb3dlciUyMGdlbmVyYXRvcnxlbnwwfHx8fDE3NjY3MjQ3Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1705051278299-7e64ba21437a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8RGllc2VsJTIwR2VuZXJhdG9yJTIwRC0xMDB8ZW58MHx8fHwxNzY2ODI1MTU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "power generator"
     },
     {
