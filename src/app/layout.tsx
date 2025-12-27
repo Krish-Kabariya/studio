@@ -5,8 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { GearGuardLogo } from '@/components/icons';
-import { LayoutDashboard, Wrench, CalendarDays, PanelLeft } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { LayoutDashboard, Wrench, CalendarDays, Users } from 'lucide-react';
 
 const openSans = Open_Sans({ subsets: ['latin'], variable: '--font-body' });
 
@@ -46,6 +45,14 @@ export default function RootLayout({
                     <Link href="/equipment">
                       <Wrench />
                       <span>Equipment</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild>
+                    <Link href="/teams">
+                      <Users />
+                      <span>Teams</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
