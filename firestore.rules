@@ -1,0 +1,141 @@
+/**
+ * Core Philosophy: This ruleset establishes a secure baseline for the GearGuard application,
+ * where all access to data, both for reading and writing, requires user authentication.
+ * It acts as a foundational layer, preventing any anonymous or unauthorized access while
+ * remaining flexible for future enhancements like role-based or team-based permissions.
+ *
+ * Data Structure: The data is organized into four distinct, top-level collections:
+ * /teams, /technicians, /equipment, and /maintenanceTickets. This flat structure simplifies
+ * rule logic and query performance.
+ *
+ * Key Security Decisions:
+ * - Secure by Default: No public access is granted. A user must be signed in to perform any
+ *   operation. This is the primary security posture for this prototyping phase.
+ * - Write Integrity: All write operations are protected. While data shapes are not strictly
+ *   enforced to allow for rapid development, critical relational identifiers (like a document's
+ *   own 'id' field) are validated to ensure path consistency.
+ * - Flexible Schema: To support prototyping, these rules do not validate the specific
+ *   data types or presence of most fields. The focus is on *who* can access data, not the
+ *   exact *shape* of the data.
+ *
+ * Denormalization for Authorization: The schema design correctly denormalizes key identifiers
+ * like 'assignedTeamId' and 'assignedTechnicianId' onto the 'equipment' and 'maintenanceTickets'
+ * documents. While these rules currently only check for authentication, this denormalization
+ * is critical for efficiently implementing more granular team-based security rules in the future
+ * without relying on slow and costly `get()` calls.
+ *
+ * Structural Segregation: The use of separate top-level collections for each data entity
+ * is a form of structural segregation. It ensures that the security posture for one type of
+ * data (e.g., 'teams') does not unintentionally affect another (e.g., 'maintenanceTickets'),
+ * leading to cleaner and more secure rules.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------------
+    // Helper Functions
+    // ------------------------------------------------------------------------
+
+    /**
+     * isSignedIn
+     * Checks if the user making the request is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * isExistingDoc
+     * Ensures that a document exists before an update or delete operation.
+     * Prevents clients from attempting to modify non-existent data.
+     */
+    function isExistingDoc() {
+      return resource != null;
+    }
+
+
+
+    /**
+     * hasMatchingId(docId)
+     * On create, validates that the 'id' field inside the new document's data
+     * matches the actual document ID in the path. This enforces relational integrity.
+     */
+    function hasMatchingId(docId) {
+      return request.resource.data.id == docId;
+    }
+
+    /**
+     * isIdImmutable()
+     * On update, ensures the 'id' field within the document cannot be changed.
+     * This protects the primary link between the path and the data payload.
+     */
+    function isIdImmutable() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    // ------------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description Controls access to maintenance team documents.
+     * @path /teams/{teamId}
+     * @allow (get) A signed-in user can read a team document. (auth.uid: 'user_abc')
+     * @deny (get) An unauthenticated user cannot read any team data. (auth.uid: null)
+     * @principle Enforces a baseline security posture requiring authentication for all access.
+     */
+    match /teams/{teamId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && hasMatchingId(teamId);
+      allow update: if isSignedIn() && isExistingDoc() && isIdImmutable();
+      allow delete: if isSignedIn() && isExistingDoc();
+    }
+
+    /**
+     * @description Controls access to technician documents.
+     * @path /technicians/{technicianId}
+     * @allow (create) A signed-in user can create a new technician document. (auth.uid: 'user_abc')
+     * @deny (create) An anonymous user cannot create a technician. (auth.uid: null)
+     * @principle Ensures all data modifications are performed by authenticated users.
+     */
+    match /technicians/{technicianId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && hasMatchingId(technicianId);
+      allow update: if isSignedIn() && isExistingDoc() && isIdImmutable();
+      allow delete: if isSignedIn() && isExistingDoc();
+    }
+
+    /**
+     * @description Controls access to equipment documents.
+     * @path /equipment/{equipmentId}
+     * @allow (update) A signed-in user can update an existing piece of equipment. (auth.uid: 'user_abc')
+     * @deny (update) A signed-in user cannot update equipment that does not exist. (resource == null)
+     * @principle Guarantees that state-changing operations (update, delete) only target existing documents.
+     */
+    match /equipment/{equipmentId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && hasMatchingId(equipmentId);
+      allow update: if isSignedIn() && isExistingDoc() && isIdImmutable();
+      allow delete: if isSignedIn() && isExistingDoc();
+    }
+
+    /**
+     * @description Controls access to maintenance ticket documents.
+     * @path /maintenanceTickets/{ticketId}
+     * @allow (create) A signed-in user can create a ticket with an 'id' that matches the document ID. (auth.uid: 'user_abc')
+     * @deny (create) A signed-in user cannot create a ticket where the internal 'id' does not match the path.
+     * @principle Validates relational integrity between a document's path and its internal data on creation.
+     */
+    match /maintenanceTickets/{ticketId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && hasMatchingId(ticketId);
+      allow update: if isSignedIn() && isExistingDoc() && isIdImmutable();
+      allow delete: if isSignedIn() && isExistingDoc();
+    }
+  }
+}

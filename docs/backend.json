@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "Equipment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Equipment",
+      "type": "object",
+      "description": "Represents a piece of equipment being tracked.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the equipment entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the equipment."
+        },
+        "serialNumber": {
+          "type": "string",
+          "description": "Serial number of the equipment."
+        },
+        "warrantyExpiry": {
+          "type": "string",
+          "description": "Warranty expiration date of the equipment.",
+          "format": "date-time"
+        },
+        "location": {
+          "type": "string",
+          "description": "Current location of the equipment."
+        },
+        "assignedTeamId": {
+          "type": "string",
+          "description": "Reference to Team. (Relationship: Team 1:N Equipment)"
+        },
+        "assignedTechnicianId": {
+          "type": "string",
+          "description": "Reference to Technician. (Relationship: Technician 1:N Equipment)"
+        },
+        "isUsable": {
+          "type": "boolean",
+          "description": "Indicates whether the equipment is currently usable."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "serialNumber",
+        "warrantyExpiry",
+        "location",
+        "assignedTeamId",
+        "assignedTechnicianId",
+        "isUsable"
+      ]
+    },
+    "MaintenanceTicket": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MaintenanceTicket",
+      "type": "object",
+      "description": "Represents a maintenance ticket for a piece of equipment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the maintenance ticket entity."
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject of the maintenance ticket."
+        },
+        "equipmentId": {
+          "type": "string",
+          "description": "Reference to Equipment. (Relationship: Equipment 1:N MaintenanceTicket)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current status of the maintenance ticket (New, In Progress, Repaired, Scrap)."
+        },
+        "assignedTeamId": {
+          "type": "string",
+          "description": "Reference to Team. (Relationship: Team 1:N MaintenanceTicket)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the maintenance to be performed."
+        },
+        "preventive": {
+          "type": "boolean",
+          "description": "If the ticket is for preventive maintainence."
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Scheduled date of the preventive maintenance.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "equipmentId",
+        "status",
+        "assignedTeamId"
+      ]
+    },
+    "Team": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Team",
+      "type": "object",
+      "description": "Represents a maintenance team.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the team entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the maintenance team."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "Technician": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Technician",
+      "type": "object",
+      "description": "Represents a technician.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the technician entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the technician."
+        },
+        "teamId": {
+          "type": "string",
+          "description": "Reference to Team. (Relationship: Team 1:N Technician)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "teamId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/teams/{teamId}",
+        "definition": {
+          "entityName": "Team",
+          "schema": {
+            "$ref": "#/backend/entities/Team"
+          },
+          "description": "Stores maintenance team information. The 'teamId' is used as a document ID.",
+          "params": [
+            {
+              "name": "teamId",
+              "description": "Unique identifier for the team."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/technicians/{technicianId}",
+        "definition": {
+          "entityName": "Technician",
+          "schema": {
+            "$ref": "#/backend/entities/Technician"
+          },
+          "description": "Stores technician information. The 'technicianId' is used as a document ID.",
+          "params": [
+            {
+              "name": "technicianId",
+              "description": "Unique identifier for the technician."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/equipment/{equipmentId}",
+        "definition": {
+          "entityName": "Equipment",
+          "schema": {
+            "$ref": "#/backend/entities/Equipment"
+          },
+          "description": "Stores equipment information. Includes 'assignedTeamId' and 'assignedTechnicianId' for filtering and authorization independence.",
+          "params": [
+            {
+              "name": "equipmentId",
+              "description": "Unique identifier for the equipment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/maintenanceTickets/{ticketId}",
+        "definition": {
+          "entityName": "MaintenanceTicket",
+          "schema": {
+            "$ref": "#/backend/entities/MaintenanceTicket"
+          },
+          "description": "Stores maintenance ticket information. Includes 'assignedTeamId' and 'equipmentId' for filtering. Supports Kanban board and calendar view features.",
+          "params": [
+            {
+              "name": "ticketId",
+              "description": "Unique identifier for the maintenance ticket."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the GearGuard application's core features, including equipment tracking, maintenance ticket management, and team-based filtering. The structure prioritizes authorization independence through denormalization to avoid `get()` calls in security rules, ensuring atomic operations and improved debuggability.  Structural segregation is applied to maintain homogeneous security postures within collections. Access modeling uses path-based ownership and membership maps where appropriate.\n\n**Authorization Independence and QAPs:**\n\n*   **Teams Collection:** No specific auth requirements, all fields accessible. No sensitive data stored.\n*   **Technicians Collection:** No specific auth requirements, all fields accessible. The `teamId` could be used for filtering technicians belonging to a team.\n*   **Equipment Collection:** Equipment documents store the `assignedTeamId` to filter equipment items by team.\n*   **MaintenanceTickets Collection:** Maintenance tickets store `assignedTeamId` and `equipmentId`. This allows ticket filtering by team and equipment. The Kanban board functionality is easily implemented by querying on the `status` field. The scrap logic is handled with server side code that updates the `equipment` document `isUsable` property when the ticket `status` changes to `Scrap`.\n\nThis structure enables secure `list` operations (QAPs) because each collection is designed with a consistent security posture, and authorization data is denormalized to be self-contained within each document. By avoiding hierarchical dependencies, the security rules can efficiently validate access based on the data present in the document being accessed, ensuring efficient and secure data retrieval."
+  }
+}
