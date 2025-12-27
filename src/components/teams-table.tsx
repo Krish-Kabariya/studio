@@ -13,6 +13,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from './ui/badge';
+import { useRouter } from 'next/navigation';
 
 const getInitials = (name: string) => {
   const names = name.split(' ');
@@ -31,11 +32,16 @@ export function TeamsTable({
 }) {
   const [teams] = useState<Team[]>(initialTeams);
   const [technicians] = useState<Technician[]>(initialTechnicians);
+  const router = useRouter();
+
+  const handleTeamClick = (teamId: string) => {
+    router.push(`/teams/${teamId}`);
+  };
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {teams.map((team) => (
-        <Card key={team.id}>
+        <Card key={team.id} onClick={() => handleTeamClick(team.id)} className="cursor-pointer hover:border-primary transition-colors">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
               {team.name}
