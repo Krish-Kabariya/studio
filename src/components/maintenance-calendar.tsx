@@ -58,7 +58,7 @@ export function MaintenanceCalendar({
                     <div className="relative w-full h-full flex items-center justify-center">
                       <span>{format(date, 'd')}</span>
                       {isScheduled && (
-                        <div className="absolute bottom-1 w-1.5 h-1.5 bg-accent rounded-full group-hover:bg-accent-foreground transition-colors" />
+                        <div className="absolute bottom-1 w-1.5 h-1.5 bg-primary rounded-full" />
                       )}
                     </div>
                   );
@@ -71,7 +71,10 @@ export function MaintenanceCalendar({
                 ),
                 day_selected:
                   'bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary focus:text-primary-foreground',
-                day_today: 'bg-accent text-accent-foreground',
+                day_today: 'bg-secondary text-secondary-foreground',
+                 head_cell:
+                  "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
+                cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
               }}
             />
           </CardContent>
