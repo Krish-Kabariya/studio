@@ -1,5 +1,7 @@
+
 import type { Team, Technician, Equipment, Ticket, TicketStatus } from './types';
 import { PlaceHolderImages } from './placeholder-images';
+import { subDays } from 'date-fns';
 
 export const teams: Team[] = [
   { id: 'team-1', name: 'Alpha Mechanics' },
@@ -78,6 +80,8 @@ export const equipment: Equipment[] = [
   },
 ];
 
+const now = new Date();
+
 export const tickets: Ticket[] = [
   {
     id: 'ticket-1',
@@ -87,7 +91,7 @@ export const tickets: Ticket[] = [
     technicianId: 'tech-1',
     status: 'New',
     isPreventive: false,
-    createdAt: new Date('2024-07-20T10:00:00Z'),
+    createdAt: subDays(now, 1),
   },
   {
     id: 'ticket-2',
@@ -97,7 +101,7 @@ export const tickets: Ticket[] = [
     status: 'In Progress',
     technicianId: 'tech-2',
     isPreventive: false,
-    createdAt: new Date('2024-07-19T14:30:00Z'),
+    createdAt: subDays(now, 2),
   },
   {
     id: 'ticket-3',
@@ -107,7 +111,7 @@ export const tickets: Ticket[] = [
     status: 'Repaired',
     technicianId: 'tech-3',
     isPreventive: false,
-    createdAt: new Date('2024-07-18T09:00:00Z'),
+    createdAt: subDays(now, 3),
   },
   {
     id: 'ticket-4',
@@ -116,8 +120,8 @@ export const tickets: Ticket[] = [
     teamId: 'team-2',
     status: 'New',
     isPreventive: true,
-    scheduledDate: new Date(2024, 7, 15), // August 15, 2024
-    createdAt: new Date('2024-07-01T08:00:00Z'),
+    scheduledDate: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 15),
+    createdAt: subDays(now, 20),
   },
   {
     id: 'ticket-5',
@@ -127,7 +131,7 @@ export const tickets: Ticket[] = [
     technicianId: 'tech-5',
     status: 'Scrap',
     isPreventive: false,
-    createdAt: new Date('2024-07-15T11:20:00Z'),
+    createdAt: subDays(now, 6),
   },
   {
     id: 'ticket-6',
@@ -136,8 +140,8 @@ export const tickets: Ticket[] = [
     teamId: 'team-1',
     status: 'New',
     isPreventive: true,
-    scheduledDate: new Date(2024, 7, 25), // August 25, 2024
-    createdAt: new Date('2024-07-02T10:00:00Z'),
+    scheduledDate: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 25),
+    createdAt: subDays(now, 19),
   },
   {
     id: 'ticket-7',
@@ -147,7 +151,7 @@ export const tickets: Ticket[] = [
     technicianId: 'tech-1',
     status: 'In Progress',
     isPreventive: false,
-    createdAt: new Date('2024-07-21T11:00:00Z'),
+    createdAt: subDays(now, 0),
   },
 ];
 
