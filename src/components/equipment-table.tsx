@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Filter } from 'lucide-react';
 import Image from 'next/image';
 import { format } from 'date-fns';
+import { Card } from './ui/card';
 
 export function EquipmentTable({
   initialEquipment,
@@ -116,8 +117,3 @@ export function EquipmentTable({
     </div>
   );
 }
-
-// Add a dummy Card component for compilation
-const Card = ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-    <div {...props}>{children}</div>
-)

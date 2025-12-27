@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, DragEvent } from 'react';
 import type { Ticket, TicketStatus, Equipment, Team } from '@/lib/types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Package, HardHat, Sparkles, Loader, CheckCircle2, Trash2, Filter } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
