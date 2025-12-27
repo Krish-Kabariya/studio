@@ -1,6 +1,7 @@
+
 'use client';
 
-import React, { useState, useMemo, DragEvent } from 'react';
+import React, { useState, useMemo, DragEvent, useEffect } from 'react';
 import type { Ticket, TicketStatus, Equipment, Team } from '@/lib/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -99,21 +100,21 @@ const KanbanColumn = ({
 };
 
 export const KanbanBoard = ({
-  initialTickets,
+  tickets: ticketsProp,
   initialEquipment,
   teams,
 }: {
-  initialTickets: Ticket[];
+  tickets: Ticket[];
   initialEquipment: Equipment[];
   teams: Team[];
 }) => {
-  const [tickets, setTickets] = useState<Ticket[]>(initialTickets);
+  const [tickets, setTickets] = useState<Ticket[]>(ticketsProp);
   const [equipments, setEquipments] = useState<Equipment[]>(initialEquipment);
   const [teamFilter, setTeamFilter] = useState('all');
 
-  const onTicketCreated = (newTicket: Ticket) => {
-    setTickets(prev => [newTicket, ...prev]);
-  };
+  useEffect(() => {
+    setTickets(ticketsProp);
+  }, [ticketsProp]);
 
   const handleDrop = (ticketId: string, newStatus: TicketStatus) => {
     const droppedTicket = tickets.find((t) => t.id === ticketId);
