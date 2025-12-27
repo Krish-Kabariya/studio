@@ -1,4 +1,3 @@
-import data from './placeholder-images.json';
 
 export type ImagePlaceholder = {
   id: string;
@@ -7,4 +6,35 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+export const PlaceHolderImages: ImagePlaceholder[] = [
+    {
+      "id": "img_compressor_1",
+      "description": "Air Compressor",
+      "imageUrl": "https://images.unsplash.com/photo-1717386255773-1e3037c81788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2NjgwOTIyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "industrial equipment"
+    },
+    {
+      "id": "img_cnc_1",
+      "description": "CNC Machine",
+      "imageUrl": "https://images.unsplash.com/photo-1713371398484-cc4e4f6a262a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbmMlMjBtYWNoaW5lfGVufDB8fHx8MTc2NjcyNTg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cnc machine"
+    },
+    {
+      "id": "img_forklift_1",
+      "description": "Forklift",
+      "imageUrl": "https://images.unsplash.com/photo-1644308925079-2cfda5debc53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmb3JrbGlmdCUyMHdhcmVob3VzZXxlbnwwfHx8fDE3NjY4MDM1MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "forklift warehouse"
+    },
+    {
+      "id": "img_generator_1",
+      "description": "Power Generator",
+      "imageUrl": "https://images.unsplash.com/photo-1679274649031-25abf5383d57?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb3dlciUyMGdlbmVyYXRvcnxlbnwwfHx8fDE3NjY3MjQ3Nzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "power generator"
+    },
+    {
+      "id": "img_welder_1",
+      "description": "Welding Machine",
+      "imageUrl": "https://images.unsplash.com/photo-1735494033794-b82c88743a16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWxkaW5nJTIwbWFjaGluZXxlbnwwfHx8fDE3NjY4MTkxNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "welding machine"
+    }
+  ];
