@@ -16,6 +16,8 @@ import { Filter } from 'lucide-react';
 import Image from 'next/image';
 import { format } from 'date-fns';
 import { Card } from './ui/card';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export function EquipmentTable({
   initialEquipment,
@@ -27,6 +29,7 @@ export function EquipmentTable({
   const [equipmentList] = useState<Equipment[]>(initialEquipment);
   const [teamFilter, setTeamFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const router = useRouter();
 
   const filteredEquipment = useMemo(() => {
     return equipmentList.filter((equipment) => {
@@ -37,6 +40,10 @@ export function EquipmentTable({
   }, [equipmentList, teamFilter, statusFilter]);
 
   const getTeamName = (teamId: string) => teams.find((t) => t.id === teamId)?.name || 'N/A';
+
+  const handleRowClick = (equipmentId: string) => {
+    router.push(`/equipment/${equipmentId}`);
+  };
 
   return (
     <div>
@@ -85,7 +92,7 @@ export function EquipmentTable({
           </TableHeader>
           <TableBody>
             {filteredEquipment.map((equipment) => (
-              <TableRow key={equipment.id}>
+              <TableRow key={equipment.id} onClick={() => handleRowClick(equipment.id)} className="cursor-pointer">
                 <TableCell>
                   <Image
                     src={equipment.imageUrl}
