@@ -22,7 +22,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "img_forklift_1",
       "description": "Forklift",
-      "imageUrl": "https://images.unsplash.com/photo-1644308925079-2cfda5debc53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmb3JrbGlmdCUyMHdhcmVob3VzZXxlbnwwfHx8fDE3NjY4MDM1MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1763665814546-27c2c003317e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxIZWF2eS1EdXR5JTIwRm9ya2xpZnR8ZW58MHx8fHwxNzY2ODI1MDg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "forklift warehouse"
     },
     {
