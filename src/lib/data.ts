@@ -116,7 +116,7 @@ export const tickets: Ticket[] = [
     teamId: 'team-2',
     status: 'New',
     isPreventive: true,
-    scheduledDate: new Date(new Date().getFullYear(), new Date().getMonth(), 15),
+    scheduledDate: new Date(2024, 7, 15), // August 15, 2024
     createdAt: new Date('2024-07-01T08:00:00Z'),
   },
   {
@@ -136,7 +136,7 @@ export const tickets: Ticket[] = [
     teamId: 'team-1',
     status: 'New',
     isPreventive: true,
-    scheduledDate: new Date(new Date().getFullYear(), new Date().getMonth(), 25),
+    scheduledDate: new Date(2024, 7, 25), // August 25, 2024
     createdAt: new Date('2024-07-02T10:00:00Z'),
   },
   {
