@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { GearGuardLogo } from '@/components/icons';
-import { LayoutDashboard, Wrench, Users } from 'lucide-react';
+import { LayoutDashboard, Wrench, Users, Calendar } from 'lucide-react';
 import { FirebaseClientProvider, useUser } from '@/firebase';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -78,6 +78,14 @@ function ConditionalSidebar({ children }: { children: React.ReactNode }) {
                 <Link href="/teams">
                   <Users />
                   <span>Teams</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton asChild>
+                <Link href="/calendar">
+                  <Calendar />
+                  <span>Calendar</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
