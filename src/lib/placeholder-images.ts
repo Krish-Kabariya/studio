@@ -34,8 +34,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "img_welder_1",
       "description": "Welding Machine",
-      "imageUrl": "https://images.unsplash.com/photo-1735494033794-b82c88743a16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3ZWxkaW5nJTIwbWFjaGluZXxlbnwwfHx8fDE3NjY4MTkxNzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1720036236694-d0a231c52563?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBcmMlMjBXZWxkZXIlMjBtYWNoaW5lfGVufDB8fHx8MTc2NjgyNTMxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "welding machine"
     }
   ];
-
