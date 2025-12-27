@@ -5,7 +5,6 @@ import { useState, useMemo } from 'react';
 import { PageHeader } from '@/components/page-header';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { tickets as initialTickets, equipment as initialEquipment } from '@/lib/data';
 import type { Ticket, Equipment } from '@/lib/types';
 import { format, isSameDay } from 'date-fns';
@@ -43,9 +42,9 @@ export default function CalendarPage() {
         title="Maintenance Calendar"
         description="View and manage scheduled preventive maintenance."
       />
-      <main className="flex-1 overflow-auto p-4 md:p-6 grid gap-6 md:grid-cols-3">
-        <div className="md:col-span-2">
-          <Card>
+      <main className="flex-1 overflow-auto p-4 md:p-6 grid gap-8 md:grid-cols-3">
+        <div className="md:col-span-2 flex justify-center">
+          <Card className="max-w-full">
             <CardContent className="p-0">
                <Calendar
                 mode="single"
