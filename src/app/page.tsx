@@ -1,11 +1,29 @@
+'use client';
 import { KanbanBoard } from '@/components/kanban-board';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { tickets, equipment, teams, technicians } from '@/lib/data';
 import { PlusCircle } from 'lucide-react';
 import { AddTicketDialog } from '@/components/add-ticket-dialog';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function DashboardPage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    // You can show a loading spinner here
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="flex flex-col h-full">
       <PageHeader
