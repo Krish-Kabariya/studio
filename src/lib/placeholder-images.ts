@@ -16,7 +16,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "img_cnc_1",
       "description": "CNC Machine",
-      "imageUrl": "https://images.unsplash.com/photo-1713371398484-cc4e4f6a262a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbmMlMjBtYWNoaW5lfGVufDB8fHx8MTc2NjcyNTg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726219836525-7038d30f8219?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxDTkMlMjBNaWxsaW5nJTIwbWFjaGluZXxlbnwwfHx8fDE3NjY4MjUwMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cnc machine"
     },
     {
@@ -38,3 +38,4 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
       "imageHint": "welding machine"
     }
   ];
+
