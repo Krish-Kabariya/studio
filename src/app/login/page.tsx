@@ -16,6 +16,8 @@ import { GearGuardLogo } from "@/components/icons";
 import React, { useState, useEffect } from "react";
 import { useAuth, useUser, initiateEmailSignIn } from "@/firebase";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+import { FirebaseError } from "firebase/app";
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -23,6 +25,7 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user } = useUser();
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (user) {
@@ -31,9 +34,40 @@ export default function LoginPage() {
   }, [user, router]);
 
 
-  const handleSignIn = (e: React.FormEvent) => {
+  const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    initiateEmailSignIn(auth, email, password);
+    try {
+      await initiateEmailSignIn(auth, email, password);
+      // Let the useEffect handle the redirect on user state change.
+    } catch (error) {
+      console.error(error);
+      let title = "An unexpected error occurred.";
+      let description = "Please try again later.";
+      if (error instanceof FirebaseError) {
+        switch (error.code) {
+          case 'auth/invalid-credential':
+            title = 'Login Failed';
+            description = 'The email or password you entered is incorrect. Please try again.';
+            break;
+          case 'auth/user-not-found':
+             title = 'Login Failed';
+             description = 'No account found with this email address.';
+             break;
+          case 'auth/wrong-password':
+             title = 'Login Failed';
+             description = 'The password you entered is incorrect. Please try again.';
+             break;
+          default:
+            title = 'Login Failed';
+            description = error.message;
+        }
+      }
+      toast({
+        variant: "destructive",
+        title: title,
+        description: description,
+      });
+    }
   }
 
   return (

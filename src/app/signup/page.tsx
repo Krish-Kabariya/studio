@@ -16,6 +16,8 @@ import { GearGuardLogo } from "@/components/icons";
 import React, { useState, useEffect } from "react";
 import { useAuth, useUser, initiateEmailSignUp } from "@/firebase";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
+import { FirebaseError } from "firebase/app";
 
 export default function SignupPage() {
   const [email, setEmail] = useState('');
@@ -23,6 +25,7 @@ export default function SignupPage() {
   const auth = useAuth();
   const { user } = useUser();
   const router = useRouter();
+  const { toast } = useToast();
 
   useEffect(() => {
     if (user) {
@@ -31,10 +34,35 @@ export default function SignupPage() {
   }, [user, router]);
 
 
-  const handleSignUp = (e: React.FormEvent) => {
+  const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    // For now, full name is not stored in auth, but you could store it in Firestore.
-    initiateEmailSignUp(auth, email, password);
+    try {
+      await initiateEmailSignUp(auth, email, password);
+    } catch (error) {
+       console.error(error);
+      let title = "An unexpected error occurred.";
+      let description = "Please try again later.";
+      if (error instanceof FirebaseError) {
+         switch (error.code) {
+           case 'auth/email-already-in-use':
+             title = 'Sign-up Failed';
+             description = 'An account with this email address already exists.';
+             break;
+           case 'auth/weak-password':
+             title = 'Sign-up Failed';
+             description = 'The password is too weak. Please choose a stronger password.';
+             break;
+           default:
+            title = 'Sign-up Failed';
+            description = error.message;
+        }
+      }
+      toast({
+        variant: "destructive",
+        title: title,
+        description: description,
+      });
+    }
   }
 
   return (
