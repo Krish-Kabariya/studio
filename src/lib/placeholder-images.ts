@@ -10,7 +10,7 @@ export const PlaceHolderImages: ImagePlaceholder[] = [
     {
       "id": "img_compressor_1",
       "description": "Air Compressor",
-      "imageUrl": "https://images.unsplash.com/photo-1717386255773-1e3037c81788?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmR1c3RyaWFsJTIwZXF1aXBtZW50fGVufDB8fHx8MTc2NjgwOTIyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1732118535948-140fd42a1dad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxBaXIlMjBjb21wcmVzc29yJTIwc3RvY2slMjBwaG90by4uLnxlbnwwfHx8fDE3NjY4MjQ5MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "industrial equipment"
     },
     {
